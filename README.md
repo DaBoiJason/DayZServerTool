@@ -1,77 +1,109 @@
 # DayZ Server Tool
 
-The **DayZ Server Tool** is a Windows application designed to facilitate the configuration and management of DayZ server instances. With an intuitive user interface, users can easily set various server parameters, manage mods, and save their configurations in JSON format. The tool also provides logging functionality to help with server diagnostics and monitoring and full RCON access.
+A Windows app for running a DayZ server: start, stop and restart it, manage mods, warn players before restarts, control it over RCON and edit its config, all from one window.
+
+**[Download the latest release](https://github.com/DaBoiJason/DayZServerTool/releases/latest)** · [Discord](https://discord.gg/JYdvWZgaEb)
+
+**New to this? [Jump to the beginner's guide](#beginners-guide)** or just watch: each screen highlights what to click and why.
+
+![Ten-step beginner's guide to the DayZ Server Tool](Assets/DayZServerTool-guide.gif)
 
 ## Features
 
-- **User-Friendly Interface**: Simple UI for easy server management.
-- **Profile Management**: Save and load server settings using JSON profiles.
-- **Executable Management**: Browse and select the DayZ server executable.
-- **Server Configuration**: Easily set parameters such as port, CPU count, and configuration file.
-- **Mod Management**: Add mods to launch parameters with a simple interface.
-- **Extra Mod Management**: Adds Mods and Keys with a simple interface and also has progress bars to check on the progress of the procedure.
-- **Logging Options**: Enable various logging options to capture server logs.
-- **Process Management**: Start and stop the DayZ server executable from the UI (Including resource monitor on the Server tab).
-- **Discord Integration**: Links to Discord server for community support and updates.
-- **Rcon Integration**: Allows for full RCON support on the server (playerlist coming soon).
+### Server
+- **Start, Restart and Stop** buttons, with CPU and memory use of the server and the tool.
+- **Profiles** that save all your settings, including ticked mods. The last one you used opens at startup.
+- **Start the server minimised**, so its window stays out of the way.
+- **Launch settings:** port, CPU cores, config file, profile folder, freeze check, custom BattlEye folder, log options and extra parameters.
 
+### Mods
+- Tick the mods you want, for players or server-only.
+- Copy their keys and folders into the server folder, with progress bars.
+
+### Restarts
+- **Countdown** restarts, **set times** every day, or both.
+- **In-game warnings** before each restart (2 hours down to 5 minutes by default). Add your own times and messages, and switch each one on or off. They are written into the mission's `db\messages.xml` at every start, and your other messages are left as they are.
+- **AntiDupe/Rollback:** two minutes before a restart, everyone is kicked with "Server is restarting" and the server is locked.
+- Restart settings are locked while the server is running.
+
+### RCON
+- Live console, plus lock, unlock and shut down buttons.
+- **No setup chores for new profiles:** the BattlEye folder and config file are made for you when you press Start.
+- **Online and offline players.** The tool remembers everyone it has seen, including previous names.
+- Search by name, GUID, IP or SteamID64.
+- Right-click to **kick** (with a reason), **ban** (permanent or timed, also for players who have left) or send a **private message**.
+- **Ban list** with unban.
+- **Admin alert:** a voice plays when someone writes "admin" in chat.
+
+### Config editor
+- Edit `serverDZ.cfg` as a list of settings with descriptions, instead of raw text.
+- Pick the mission from a drop-down of your `mpmissions` folder.
+
+### Discord webhooks
+- Messages when the server starts and restarts, with your own name, colour, text, links and pictures.
+
+### Window
+- **Light or dark theme** (**Theme** menu). The dark one is a soft grey that is easy on the eyes.
+- **Minimise to the tray:** the tool keeps running as an icon by the clock.
+- Resizes and zooms for 2K and 4K screens (**View** menu, or `Ctrl` `+`, `Ctrl` `-`, `Ctrl` `0`).
+
+## Requirements
+
+- Windows
+- [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
+- A DayZ server (`DayZServer_x64.exe`)
 
 ## Installation
 
-1. **Download the latest release**: You can download the pre-built application from the [Releases](https://github.com/DaBoiJason/DayZServerTool/releases/) page.
+1. Download the zip from the [Releases](https://github.com/DaBoiJason/DayZServerTool/releases/) page.
+2. Unzip it into a folder of your choice.
+3. Run `DayZ Server Tool.exe` (in the `DayZServerTool` folder, if your zip has one).
 
-2. **Extract the ZIP file**: Unzip the downloaded file to your desired location on your computer.
+## Beginner's guide
 
-3. **Run the application**: Navigate to the extracted folder and run the `DayZServerTool.exe` executable.
+You need a DayZ Server installed (Steam → Library → Tools → **DayZ Server**). Then:
 
-## Usage
+1. **Main tab.** Browse to `DayZServer_x64.exe`. Leave the port at `2302`, the config file as `serverDZ.cfg` and CPU cores at `4` if unsure. Type a name for the profile folder, for example `Profiles`.
+2. **Mods tab** (skip for a vanilla server). Choose your `!Workshop` folder, tick the mods, press **Use ticked mods**, then **Copy keys** and **Copy mods to server**.
+3. **Console → Rcon Settings.** Tick **Use RCON**, choose a port such as `2306` and press **Generate a strong password**. No config file yet? That is normal: Start makes it.
+4. **Restart tab** (optional). Pick a countdown or fixed times, and check the warning messages players will see.
+5. **Discord Webhook tab** (optional). Paste your channel's webhook address. In Discord: channel settings → Integrations → Webhooks.
+6. **Server tab.** Type a profile name, press **Save**, then **Start server**.
+7. **Console tab.** Once the server is up, press **Connect**.
+8. **Console → Players.** Right-click a player to kick, ban or message them.
+9. **Configs tab.** Change the server's name, password, player limit and more.
 
-1. **Launch the application**: Run the generated executable.
+**Common questions**
 
-2. **Select the DayZ server executable**: Click the "Browse" button to select the `DayZServer_x64.exe` file.
+- **Where did the tool go when I minimised it?** If **Minimise tool to the tray** is ticked, it is by the clock, maybe behind the `^` arrow.
+- **Why can't I change the restart settings?** They are locked while the server runs. Stop the server first.
+- **Why is there no sound for "admin"?** Tick the alert on the Console tab, and check that `admin-alert.wav` or `.mp3` is next to the `.exe`.
 
-3. **Configure your server settings**: 
-   - Enter the desired port.
-   - Select the number of CPU cores to use.
-   - Specify the configuration file.
-   - Add any mods in the designated field.
+## Where your files are kept
 
-4. **Enable logging options**: Check the boxes for the desired logging options.
+| What | Where |
+|---|---|
+| Profiles (`<name>.json`) | Next to the `.exe` |
+| Admin alert sound | Next to the `.exe`: `admin-alert.mp3`, or else `admin-alert.wav` |
+| Player history, window size | `%AppData%\DayZServerTool` |
 
-5. **Enable Extra Parameters (Not recommended unless you know what you are doing)**: Allow for more launch params in the server executable (be cautious with the use of it).
+> **Do not share your profile files.** They hold your RCON password and Discord webhook address in plain text.
 
-6. **Restart Timer**: Enable restart timer (later on I will implement for mpmission XLM managment).
-
-7. **Discord Webhook Integration**: Allowing for discord messages for start/restart (fully customisable).
-
-8. **Full Rcon Integration**: Rcon implementation into the tool for full managment of the server inside of the tool.
-
-9. **Save your profile**: Name your profile and click the save button to store the settings in a JSON file.
-
-10. **Start/Stop the server**: Use the respective buttons to start or stop the DayZ server process.
-
-11. **Refresh profiles**: You can refresh the list of profiles to load any new configurations you have saved.
-
-## Screenshot
-
-Here is a Preview Gif of the DayZ Server Tool Menue (Wait 10 secs to 1 minute to load):
-
-![DayZ Server Tool Screenshot](https://raw.githubusercontent.com/DaBoiJason/DayZServerTool/refs/heads/main/Assets/Menue.gif)
-
+Keep your own backup of your server config before updating.
 
 ## Contributing
 
-Contributions are welcome! If you have suggestions for improvements or encounter any issues, please open an issue or submit a pull request.
+Suggestions and bug reports are welcome. Open an issue or submit a pull request.
 
 ## License
 
-This project is licensed under the Apache-2.0 License. See the [LICENSE](LICENSE) file for details.
+Apache-2.0. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
-- Special thanks to the DayZ community for their ongoing support and feedback.
-- Special thanks to Ryan Torzynski for the [Battleye Rcon library](https://github.com/BytexDigital/BytexDigital.BattlEye.Rcon) that is utilised in this project
+- The DayZ community, for the ongoing support and feedback.
+- Ryan Torzynski, whose [BattlEye RCON library](https://github.com/BytexDigital/BytexDigital.BattlEye.Rcon) powered earlier versions.
 
 ## Contact
 
-For support, please reach out to me via Steam for now [Steam](https://steamcommunity.com/id/DaBoiJason/).
+[Discord](https://discord.gg/JYdvWZgaEb) or [Steam](https://steamcommunity.com/id/DaBoiJason/).

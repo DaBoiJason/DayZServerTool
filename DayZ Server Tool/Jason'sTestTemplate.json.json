@@ -1,0 +1,141 @@
+{
+  "ExecutablePath": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\DayZServer\\DayZServer_x64.exe",
+  "Parameters": "",
+  "Port": "2302",
+  "Config": "serverDZ.cfg",
+  "ModsDir": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\DayZ\\!Workshop",
+  "Cpu": "4",
+  "profile": "TEST",
+  "FreezeCheckbox": true,
+  "MinimiseServer": false,
+  "MinimiseToTray": true,
+  "CheckBoxDoLogs": true,
+  "CheckBoxAdminLog": true,
+  "CheckBoxNetLog": true,
+  "CheckBoxAllowExtraParams": false,
+  "TextBoxMods": "@CF;@Dabs Framework;@VPPAdminTools",
+  "textBoxServerMods": "",
+  "TimerEnabled": false,
+  "Hours": 0.0,
+  "Minutes": 0.0,
+  "Seconds": 0.0,
+  "ScheduledRestartTimes": [
+    "00:00",
+    "04:00",
+    "08:00",
+    "12:00",
+    "16:00",
+    "20:00"
+  ],
+  "ScheduledRestartsEnabled": true,
+  "BEPathEnabled": false,
+  "BEPath": "",
+  "TickedMods": [
+    "@CF",
+    "@Dabs Framework",
+    "@VPPAdminTools"
+  ],
+  "TickedServerMods": [],
+  "WebhookURL": "",
+  "WebhookCheckbox": false,
+  "StartWebhook": false,
+  "RestartWebhook": false,
+  "SavedEmbedOnStartDisplayTime": false,
+  "SavedEmbedOnStartColor": "",
+  "SavedEmbedOnStartBotName": "",
+  "SavedEmbedOnStartBotAvatar": "",
+  "SavedEmbedOnStartMessagePrior": "",
+  "SavedEmbedOnStartServerName": "",
+  "SavedEmbedOnStartServerIcon": "",
+  "SavedEmbedOnStartServerNameURL": "",
+  "SavedEmbedOnStartTitle": "",
+  "SavedEmbedOnStartTitleURL": "",
+  "SavedEmbedOnStartBottomTitle": "",
+  "SavedEmbedOnStartBottomText": "",
+  "SavedEmbedOnStartBottomTextURL": "",
+  "SavedEmbedOnStartContentImage": "",
+  "SavedEmbedOnStartBigLogo": "",
+  "SavedEmbedOnRestartDisplayTime": false,
+  "SavedEmbedOnRestartColor": "",
+  "SavedEmbedOnRestartBotName": "",
+  "SavedEmbedOnRestartBotAvatar": "",
+  "SavedEmbedOnRestartMessagePrior": "",
+  "SavedEmbedOnRestartServerName": "",
+  "SavedEmbedOnRestartServerIcon": "",
+  "SavedEmbedOnRestartServerNameURL": "",
+  "SavedEmbedOnRestartTitle": "",
+  "SavedEmbedOnRestartTitleURL": "",
+  "SavedEmbedOnRestartBottomTitle": "",
+  "SavedEmbedOnRestartBottomText": "",
+  "SavedEmbedOnRestartBottomTextURL": "",
+  "SavedEmbedOnRestartContentImage": "",
+  "SavedEmbedOnRestartBigLogo": "",
+  "EnableRconConfiguration": true,
+  "RconAniDupe": true,
+  "RestrictRconSelectedIndex": 1,
+  "RconPassword": "TESTPASSWORD",
+  "PortTest": 2305.0,
+  "RconPort": "2305",
+  "DontShowAgain": false,
+  "AdminChatAlert": false,
+  "AdminAlertVolume": 8,
+  "RestartWarningsEnabled": true,
+  "RestartWarningLoadMinutes": 1.0,
+  "RestartWarnings": [
+    {
+      "Minutes": 120,
+      "Enabled": true,
+      "Text": "Server restarts in 2 hours."
+    },
+    {
+      "Minutes": 60,
+      "Enabled": true,
+      "Text": "Server restarts in 1 hour."
+    },
+    {
+      "Minutes": 45,
+      "Enabled": true,
+      "Text": "Server restarts in 45 minutes."
+    },
+    {
+      "Minutes": 30,
+      "Enabled": true,
+      "Text": "Server restarts in 30 minutes."
+    },
+    {
+      "Minutes": 15,
+      "Enabled": true,
+      "Text": "Server restarts in 15 minutes."
+    },
+    {
+      "Minutes": 10,
+      "Enabled": true,
+      "Text": "Server restarts in 10 minutes. Start wrapping up."
+    },
+    {
+      "Minutes": 5,
+      "Enabled": true,
+      "Text": "Server restarts in 5 minutes. Get somewhere safe and log out."
+    },
+    {
+      "Minutes": 4,
+      "Enabled": true,
+      "Text": "Server restarts in 4 minutes."
+    },
+    {
+      "Minutes": 3,
+      "Enabled": true,
+      "Text": "Server restarts in 3 minutes."
+    },
+    {
+      "Minutes": 2,
+      "Enabled": true,
+      "Text": "Server restarts in 2 minutes."
+    },
+    {
+      "Minutes": 1,
+      "Enabled": true,
+      "Text": "Server restarts in 1 minute."
+    }
+  ]
+}

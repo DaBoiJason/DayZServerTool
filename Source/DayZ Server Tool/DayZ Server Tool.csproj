@@ -18,10 +18,13 @@
 
   <ItemGroup>
     <Content Include="images.ico" />
+    <!-- Also built in, for the window and taskbar icon -->
+    <EmbeddedResource Include="images.ico" LogicalName="app.ico" />
+    <!-- Goes next to the exe, which is where the tool reads it from -->
+    <None Update="Sounds\admin-alert.wav" Link="admin-alert.wav" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BytexDigital.BattlEye.Rcon" Version="1.0.2" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 
@@ -39,5 +42,17 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+
+  <!-- Visual Studio may make an empty .resx for one of the Form1.*.cs files and add it to the project.
+       It would clash with Form1.resx, so it is taken out again while building. -->
+  <ItemGroup>
+    <EmbeddedResource Remove="Form1.*.resx" />
+  </ItemGroup>
+
+  <Target Name="IgnoreStrayFormResources" BeforeTargets="PrepareResourceNames">
+    <ItemGroup>
+      <EmbeddedResource Remove="Form1.*.resx" />
+    </ItemGroup>
+  </Target>
 
 </Project>

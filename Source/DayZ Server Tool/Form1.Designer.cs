@@ -1,5 +1,3 @@
-﻿
-
 namespace DayZ_Server_Tool
 {
     partial class Form1
@@ -31,7 +29,6 @@ namespace DayZ_Server_Tool
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
             refreshProfilesToolStripMenuItem = new ToolStripMenuItem();
@@ -45,12 +42,9 @@ namespace DayZ_Server_Tool
             toolTip = new ToolTip(components);
             timerUpdateUsage = new System.Windows.Forms.Timer(components);
             tabPage12 = new TabPage();
-            label62 = new Label();
-            label56 = new Label();
             tabPage11 = new TabPage();
             tabControl3 = new TabControl();
             tabPage13 = new TabPage();
-            label68 = new Label();
             RconConfigFileComboBox = new ComboBox();
             RconPortNumeric = new NumericUpDown();
             OverWriteButtonRcon = new Button();
@@ -59,7 +53,6 @@ namespace DayZ_Server_Tool
             ShowRconPass = new Button();
             label65 = new Label();
             label61 = new Label();
-            label60 = new Label();
             RestrictRcoComboBox = new ComboBox();
             RconPasswordTextBox = new TextBox();
             label59 = new Label();
@@ -69,18 +62,14 @@ namespace DayZ_Server_Tool
             AntiDupeCheckbox = new CheckBox();
             RconEnableCheckBox = new CheckBox();
             tabPage14 = new TabPage();
-            label69 = new Label();
-            label67 = new Label();
-            MaxPingNumericUpDown = new NumericUpDown();
             checkBox1 = new CheckBox();
             RConsoleOutput = new TextBox();
             AdminSoundTest = new Button();
-            AdminVolume = new TrackBar();
+            AdminVolume = new VolumeSlider();
             ConsoleSendButton = new Button();
             RconCommandLineTextBox = new TextBox();
             ClearConsoleButton = new Button();
             RconDisconnectButton = new Button();
-            SetMaxPingButton = new Button();
             UnlockServerButton = new Button();
             ServerShutdownViaRcon = new Button();
             LockServerButton = new Button();
@@ -102,11 +91,9 @@ namespace DayZ_Server_Tool
             label64 = new Label();
             label63 = new Label();
             onlinePlayerListView = new ListView();
-            PlayerIDHeader = new ColumnHeader();
             PlayerNameHeader = new ColumnHeader();
             GUIDHeadder = new ColumnHeader();
             PlayersIP = new ColumnHeader();
-            PlayerPingHeader = new ColumnHeader();
             tabPage7 = new TabPage();
             label28 = new Label();
             label22 = new Label();
@@ -186,7 +173,6 @@ namespace DayZ_Server_Tool
             tabPage6 = new TabPage();
             label15 = new Label();
             timeremaininglabel = new Label();
-            RestartProgressBar = new ProgressBar();
             numericUpDownSeconds = new NumericUpDown();
             label6 = new Label();
             numericUpDownMinutes = new NumericUpDown();
@@ -261,17 +247,12 @@ namespace DayZ_Server_Tool
             saveFileToolStripMenuItem = new Button();
             label1 = new Label();
             tabControl1 = new TabControl();
-            label70 = new Label();
-            label71 = new Label();
             menuStrip1.SuspendLayout();
-            tabPage12.SuspendLayout();
             tabPage11.SuspendLayout();
             tabControl3.SuspendLayout();
             tabPage13.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)RconPortNumeric).BeginInit();
             tabPage14.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)MaxPingNumericUpDown).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)AdminVolume).BeginInit();
             tabPage15.SuspendLayout();
             onlinePlayerContextMenu.SuspendLayout();
             tabPage7.SuspendLayout();
@@ -371,35 +352,13 @@ namespace DayZ_Server_Tool
             // 
             // tabPage12
             // 
-            tabPage12.Controls.Add(label62);
-            tabPage12.Controls.Add(label56);
             tabPage12.Location = new Point(4, 29);
             tabPage12.Name = "tabPage12";
             tabPage12.Padding = new Padding(3);
             tabPage12.Size = new Size(892, 674);
             tabPage12.TabIndex = 8;
-            tabPage12.Text = "CFG";
+            tabPage12.Text = "Configs";
             tabPage12.UseVisualStyleBackColor = true;
-            // 
-            // label62
-            // 
-            label62.AutoSize = true;
-            label62.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label62.Location = new Point(129, 294);
-            label62.Name = "label62";
-            label62.Size = new Size(362, 40);
-            label62.TabIndex = 1;
-            label62.Text = "XML Editor Coming Soon";
-            // 
-            // label56
-            // 
-            label56.AutoSize = true;
-            label56.Font = new Font("Segoe UI", 21.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label56.Location = new Point(129, 160);
-            label56.Name = "label56";
-            label56.Size = new Size(354, 40);
-            label56.TabIndex = 1;
-            label56.Text = "CFG Editor Coming Soon";
             // 
             // tabPage11
             // 
@@ -426,7 +385,6 @@ namespace DayZ_Server_Tool
             // 
             // tabPage13
             // 
-            tabPage13.Controls.Add(label68);
             tabPage13.Controls.Add(RconConfigFileComboBox);
             tabPage13.Controls.Add(RconPortNumeric);
             tabPage13.Controls.Add(OverWriteButtonRcon);
@@ -435,7 +393,6 @@ namespace DayZ_Server_Tool
             tabPage13.Controls.Add(ShowRconPass);
             tabPage13.Controls.Add(label65);
             tabPage13.Controls.Add(label61);
-            tabPage13.Controls.Add(label60);
             tabPage13.Controls.Add(RestrictRcoComboBox);
             tabPage13.Controls.Add(RconPasswordTextBox);
             tabPage13.Controls.Add(label59);
@@ -451,17 +408,6 @@ namespace DayZ_Server_Tool
             tabPage13.TabIndex = 0;
             tabPage13.Text = "Rcon Settings";
             tabPage13.UseVisualStyleBackColor = true;
-            // 
-            // label68
-            // 
-            label68.AutoSize = true;
-            label68.BackColor = Color.Black;
-            label68.ForeColor = Color.Red;
-            label68.Location = new Point(293, 185);
-            label68.Name = "label68";
-            label68.Size = new Size(127, 15);
-            label68.TabIndex = 9;
-            label68.Text = "Requires Rcon Enabled";
             // 
             // RconConfigFileComboBox
             // 
@@ -534,7 +480,7 @@ namespace DayZ_Server_Tool
             // label65
             // 
             label65.AutoSize = true;
-            label65.BackColor = Color.Black;
+            label65.BackColor = Color.DimGray;
             label65.ForeColor = Color.Red;
             label65.Location = new Point(293, 46);
             label65.Name = "label65";
@@ -552,18 +498,6 @@ namespace DayZ_Server_Tool
             label61.Size = new Size(259, 30);
             label61.TabIndex = 5;
             label61.Text = "Yes = Only Network LAN can acces RCON\r\nNo = Everyone Ourside of LAN can acces RCON\r\n";
-            // 
-            // label60
-            // 
-            label60.AutoSize = true;
-            label60.BackColor = Color.Black;
-            label60.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label60.ForeColor = Color.Red;
-            label60.Location = new Point(290, 69);
-            label60.Name = "label60";
-            label60.Size = new Size(366, 78);
-            label60.TabIndex = 4;
-            label60.Text = resources.GetString("label60.Text");
             // 
             // RestrictRcoComboBox
             // 
@@ -630,9 +564,9 @@ namespace DayZ_Server_Tool
             AntiDupeCheckbox.ForeColor = Color.Red;
             AntiDupeCheckbox.Location = new Point(293, 6);
             AntiDupeCheckbox.Name = "AntiDupeCheckbox";
-            AntiDupeCheckbox.Size = new Size(167, 29);
+            AntiDupeCheckbox.Size = new Size(247, 29);
             AntiDupeCheckbox.TabIndex = 0;
-            AntiDupeCheckbox.Text = "⚠ AntiDupe ⚠";
+            AntiDupeCheckbox.Text = "⚠ AntiDupe/Rollback ⚠";
             AntiDupeCheckbox.UseVisualStyleBackColor = true;
             // 
             // RconEnableCheckBox
@@ -649,9 +583,6 @@ namespace DayZ_Server_Tool
             // 
             // tabPage14
             // 
-            tabPage14.Controls.Add(label69);
-            tabPage14.Controls.Add(label67);
-            tabPage14.Controls.Add(MaxPingNumericUpDown);
             tabPage14.Controls.Add(checkBox1);
             tabPage14.Controls.Add(RConsoleOutput);
             tabPage14.Controls.Add(AdminSoundTest);
@@ -660,7 +591,6 @@ namespace DayZ_Server_Tool
             tabPage14.Controls.Add(RconCommandLineTextBox);
             tabPage14.Controls.Add(ClearConsoleButton);
             tabPage14.Controls.Add(RconDisconnectButton);
-            tabPage14.Controls.Add(SetMaxPingButton);
             tabPage14.Controls.Add(UnlockServerButton);
             tabPage14.Controls.Add(ServerShutdownViaRcon);
             tabPage14.Controls.Add(LockServerButton);
@@ -673,40 +603,10 @@ namespace DayZ_Server_Tool
             tabPage14.Text = "Console";
             tabPage14.UseVisualStyleBackColor = true;
             // 
-            // label69
-            // 
-            label69.AutoSize = true;
-            label69.Font = new Font("Segoe UI", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label69.ForeColor = Color.Red;
-            label69.Location = new Point(712, 357);
-            label69.Name = "label69";
-            label69.Size = new Size(118, 23);
-            label69.TabIndex = 12;
-            label69.Text = "Coming Soon";
-            // 
-            // label67
-            // 
-            label67.AutoSize = true;
-            label67.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label67.Location = new Point(691, 172);
-            label67.Name = "label67";
-            label67.Size = new Size(148, 20);
-            label67.TabIndex = 11;
-            label67.Text = "Max Ping Allowance";
-            // 
-            // MaxPingNumericUpDown
-            // 
-            MaxPingNumericUpDown.Location = new Point(712, 206);
-            MaxPingNumericUpDown.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
-            MaxPingNumericUpDown.Name = "MaxPingNumericUpDown";
-            MaxPingNumericUpDown.Size = new Size(102, 23);
-            MaxPingNumericUpDown.TabIndex = 10;
-            // 
             // checkBox1
             // 
             checkBox1.AutoSize = true;
-            checkBox1.Enabled = false;
-            checkBox1.Location = new Point(687, 394);
+            checkBox1.Location = new Point(687, 117);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(172, 34);
             checkBox1.TabIndex = 9;
@@ -725,23 +625,21 @@ namespace DayZ_Server_Tool
             // 
             // AdminSoundTest
             // 
-            AdminSoundTest.Enabled = false;
-            AdminSoundTest.Location = new Point(721, 434);
+            AdminSoundTest.Location = new Point(708, 160);
             AdminSoundTest.Name = "AdminSoundTest";
-            AdminSoundTest.Size = new Size(75, 23);
+            AdminSoundTest.Size = new Size(102, 26);
             AdminSoundTest.TabIndex = 5;
             AdminSoundTest.Text = "Sound Test";
             AdminSoundTest.UseVisualStyleBackColor = true;
             // 
             // AdminVolume
             // 
-            AdminVolume.BackColor = Color.White;
-            AdminVolume.Enabled = false;
-            AdminVolume.LargeChange = 2;
-            AdminVolume.Location = new Point(672, 463);
+            AdminVolume.BackColor = Color.Transparent;
+            AdminVolume.Location = new Point(687, 192);
             AdminVolume.Name = "AdminVolume";
-            AdminVolume.Size = new Size(187, 45);
+            AdminVolume.Size = new Size(156, 28);
             AdminVolume.TabIndex = 4;
+            AdminVolume.Value = 8;
             // 
             // ConsoleSendButton
             // 
@@ -789,25 +687,12 @@ namespace DayZ_Server_Tool
             RconDisconnectButton.UseVisualStyleBackColor = false;
             RconDisconnectButton.Click += RconDisconnectButton_Click;
             // 
-            // SetMaxPingButton
-            // 
-            SetMaxPingButton.BackColor = Color.CornflowerBlue;
-            SetMaxPingButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            SetMaxPingButton.ForeColor = SystemColors.ActiveCaptionText;
-            SetMaxPingButton.Location = new Point(712, 235);
-            SetMaxPingButton.Name = "SetMaxPingButton";
-            SetMaxPingButton.Size = new Size(102, 23);
-            SetMaxPingButton.TabIndex = 1;
-            SetMaxPingButton.Text = "Set Max Ping";
-            SetMaxPingButton.UseVisualStyleBackColor = false;
-            SetMaxPingButton.Click += SetMaxPingButton_Click;
-            // 
             // UnlockServerButton
             // 
             UnlockServerButton.BackColor = Color.Fuchsia;
             UnlockServerButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             UnlockServerButton.ForeColor = SystemColors.ActiveCaptionText;
-            UnlockServerButton.Location = new Point(712, 133);
+            UnlockServerButton.Location = new Point(708, 277);
             UnlockServerButton.Name = "UnlockServerButton";
             UnlockServerButton.Size = new Size(102, 23);
             UnlockServerButton.TabIndex = 1;
@@ -833,7 +718,7 @@ namespace DayZ_Server_Tool
             LockServerButton.BackColor = Color.Fuchsia;
             LockServerButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             LockServerButton.ForeColor = Color.Black;
-            LockServerButton.Location = new Point(712, 93);
+            LockServerButton.Location = new Point(708, 237);
             LockServerButton.Name = "LockServerButton";
             LockServerButton.Size = new Size(102, 23);
             LockServerButton.TabIndex = 1;
@@ -856,8 +741,6 @@ namespace DayZ_Server_Tool
             // 
             // tabPage15
             // 
-            tabPage15.Controls.Add(label71);
-            tabPage15.Controls.Add(label70);
             tabPage15.Controls.Add(offlinePlayerListView);
             tabPage15.Controls.Add(label64);
             tabPage15.Controls.Add(label63);
@@ -886,75 +769,75 @@ namespace DayZ_Server_Tool
             // 
             onlinePlayerContextMenu.Items.AddRange(new ToolStripItem[] { ActionsHeader, KickMenueItem, BanMenueItem, TimedBanMenueItem, PrivateMessageMenuteItem, CopyHeader, CopyNameMenueItem, CopyGUID, CopyIP, ProfilesHeader, VPNChekerMenueItem });
             onlinePlayerContextMenu.Name = "onlinePlayerContextMenu";
-            onlinePlayerContextMenu.Size = new Size(322, 246);
+            onlinePlayerContextMenu.Size = new Size(195, 246);
             // 
             // ActionsHeader
             // 
             ActionsHeader.Name = "ActionsHeader";
-            ActionsHeader.Size = new Size(321, 22);
-            ActionsHeader.Text = "=====Actions===== (Beta View Only)";
+            ActionsHeader.Size = new Size(194, 22);
+            ActionsHeader.Text = "=====Actions=====";
             // 
             // KickMenueItem
             // 
             KickMenueItem.Name = "KickMenueItem";
-            KickMenueItem.Size = new Size(321, 22);
+            KickMenueItem.Size = new Size(194, 22);
             KickMenueItem.Text = "Kick";
             // 
             // BanMenueItem
             // 
             BanMenueItem.Name = "BanMenueItem";
-            BanMenueItem.Size = new Size(321, 22);
+            BanMenueItem.Size = new Size(194, 22);
             BanMenueItem.Text = "Ban";
             // 
             // TimedBanMenueItem
             // 
             TimedBanMenueItem.Name = "TimedBanMenueItem";
-            TimedBanMenueItem.Size = new Size(321, 22);
+            TimedBanMenueItem.Size = new Size(194, 22);
             TimedBanMenueItem.Text = "Timed Ban";
             // 
             // PrivateMessageMenuteItem
             // 
             PrivateMessageMenuteItem.Name = "PrivateMessageMenuteItem";
-            PrivateMessageMenuteItem.Size = new Size(321, 22);
+            PrivateMessageMenuteItem.Size = new Size(194, 22);
             PrivateMessageMenuteItem.Text = "Send Private Message";
             // 
             // CopyHeader
             // 
             CopyHeader.Name = "CopyHeader";
-            CopyHeader.Size = new Size(321, 22);
-            CopyHeader.Text = "=====Copy===== (Working Examples)";
+            CopyHeader.Size = new Size(194, 22);
+            CopyHeader.Text = "=====Copy=====";
             // 
             // CopyNameMenueItem
             // 
             CopyNameMenueItem.Name = "CopyNameMenueItem";
-            CopyNameMenueItem.Size = new Size(321, 22);
+            CopyNameMenueItem.Size = new Size(194, 22);
             CopyNameMenueItem.Text = "Copy Name";
             CopyNameMenueItem.Click += CopyNameMenueItem_Click;
             // 
             // CopyGUID
             // 
             CopyGUID.Name = "CopyGUID";
-            CopyGUID.Size = new Size(321, 22);
+            CopyGUID.Size = new Size(194, 22);
             CopyGUID.Text = "Copy GUID";
             CopyGUID.Click += CopyGUID_Click;
             // 
             // CopyIP
             // 
             CopyIP.Name = "CopyIP";
-            CopyIP.Size = new Size(321, 22);
+            CopyIP.Size = new Size(194, 22);
             CopyIP.Text = "Copy IP";
             CopyIP.Click += CopyIP_Click;
             // 
             // ProfilesHeader
             // 
             ProfilesHeader.Name = "ProfilesHeader";
-            ProfilesHeader.Size = new Size(321, 22);
-            ProfilesHeader.Text = "=====Profiles===== (Working VPN Checker)";
+            ProfilesHeader.Size = new Size(194, 22);
+            ProfilesHeader.Text = "=====Profiles=====";
             // 
             // VPNChekerMenueItem
             // 
             VPNChekerMenueItem.Name = "VPNChekerMenueItem";
-            VPNChekerMenueItem.Size = new Size(321, 22);
+            VPNChekerMenueItem.Size = new Size(194, 22);
             VPNChekerMenueItem.Text = "VPN Checker";
             VPNChekerMenueItem.Click += VPNChekerMenueItem_Click;
             // 
@@ -980,7 +863,7 @@ namespace DayZ_Server_Tool
             // 
             // onlinePlayerListView
             // 
-            onlinePlayerListView.Columns.AddRange(new ColumnHeader[] { PlayerIDHeader, PlayerNameHeader, GUIDHeadder, PlayersIP, PlayerPingHeader });
+            onlinePlayerListView.Columns.AddRange(new ColumnHeader[] { PlayerNameHeader, GUIDHeadder, PlayersIP });
             onlinePlayerListView.ContextMenuStrip = onlinePlayerContextMenu;
             onlinePlayerListView.FullRowSelect = true;
             onlinePlayerListView.GridLines = true;
@@ -992,10 +875,6 @@ namespace DayZ_Server_Tool
             onlinePlayerListView.View = View.Details;
             onlinePlayerListView.MouseClick += OnlinePlayerListView_MouseClick;
             // 
-            // PlayerIDHeader
-            // 
-            PlayerIDHeader.Text = "ID";
-            // 
             // PlayerNameHeader
             // 
             PlayerNameHeader.Text = "Player Name";
@@ -1004,16 +883,12 @@ namespace DayZ_Server_Tool
             // GUIDHeadder
             // 
             GUIDHeadder.Text = "GUID";
-            GUIDHeadder.Width = 220;
+            GUIDHeadder.Width = 285;
             // 
             // PlayersIP
             // 
             PlayersIP.Text = "IP";
-            PlayersIP.Width = 95;
-            // 
-            // PlayerPingHeader
-            // 
-            PlayerPingHeader.Text = "Ping";
+            PlayersIP.Width = 150;
             // 
             // tabPage7
             // 
@@ -1661,7 +1536,6 @@ namespace DayZ_Server_Tool
             // 
             // panel1
             // 
-            panel1.BackgroundImage = (Image)resources.GetObject("panel1.BackgroundImage");
             panel1.BackgroundImageLayout = ImageLayout.Center;
             panel1.Location = new Point(0, 6);
             panel1.Name = "panel1";
@@ -1737,7 +1611,6 @@ namespace DayZ_Server_Tool
             // 
             tabPage6.Controls.Add(label15);
             tabPage6.Controls.Add(timeremaininglabel);
-            tabPage6.Controls.Add(RestartProgressBar);
             tabPage6.Controls.Add(numericUpDownSeconds);
             tabPage6.Controls.Add(label6);
             tabPage6.Controls.Add(numericUpDownMinutes);
@@ -1771,14 +1644,6 @@ namespace DayZ_Server_Tool
             timeremaininglabel.Size = new Size(179, 30);
             timeremaininglabel.TabIndex = 5;
             timeremaininglabel.Text = "Time Remaining";
-            // 
-            // RestartProgressBar
-            // 
-            RestartProgressBar.Location = new Point(11, 303);
-            RestartProgressBar.Name = "RestartProgressBar";
-            RestartProgressBar.Size = new Size(541, 33);
-            RestartProgressBar.Style = ProgressBarStyle.Continuous;
-            RestartProgressBar.TabIndex = 4;
             // 
             // numericUpDownSeconds
             // 
@@ -2195,11 +2060,11 @@ namespace DayZ_Server_Tool
             // 
             label21.AutoSize = true;
             label21.ForeColor = Color.Red;
-            label21.Location = new Point(68, 228);
+            label21.Location = new Point(72, 220);
             label21.Name = "label21";
-            label21.Size = new Size(391, 15);
+            label21.Size = new Size(394, 30);
             label21.TabIndex = 13;
-            label21.Text = "NOT RECOMENDED TO USE UNLESS YOU KNOW WHAT YOU ARE DOING";
+            label21.Text = "NOT RECOMENDED TO USE UNLESS YOU KNOW WHAT YOU ARE DOING \r\n        (Server is Battle Eye Protected unless you specifically remove it)";
             // 
             // label20
             // 
@@ -2241,21 +2106,21 @@ namespace DayZ_Server_Tool
             // 
             textBoxConfig.Location = new Point(633, 162);
             textBoxConfig.Name = "textBoxConfig";
-            textBoxConfig.Size = new Size(571, 23);
+            textBoxConfig.Size = new Size(215, 23);
             textBoxConfig.TabIndex = 8;
             // 
             // profileTextBox
             // 
             profileTextBox.Location = new Point(633, 46);
             profileTextBox.Name = "profileTextBox";
-            profileTextBox.Size = new Size(571, 23);
+            profileTextBox.Size = new Size(215, 23);
             profileTextBox.TabIndex = 7;
             // 
             // textBoxPort
             // 
             textBoxPort.Location = new Point(633, 104);
             textBoxPort.Name = "textBoxPort";
-            textBoxPort.Size = new Size(571, 23);
+            textBoxPort.Size = new Size(215, 23);
             textBoxPort.TabIndex = 7;
             // 
             // textboxBePath
@@ -2461,13 +2326,12 @@ namespace DayZ_Server_Tool
             // label57
             // 
             label57.AutoSize = true;
-            label57.BackColor = Color.Red;
-            label57.ForeColor = Color.Black;
-            label57.Location = new Point(325, 122);
+            label57.ForeColor = Color.Gray;
+            label57.Location = new Point(335, 135);
             label57.Name = "label57";
-            label57.Size = new Size(199, 45);
+            label57.Size = new Size(199, 30);
             label57.TabIndex = 12;
-            label57.Text = "Do Not Use My Config As Your Main\r\nIt Will Get Replaced By AutoUpdater\r\nIn The Next Update";
+            label57.Text = "Do Not Use My Config As Your Main\r\nIt Get's Replaced By AutoUpdater\r\n";
             // 
             // DeleteProfile
             // 
@@ -2499,7 +2363,6 @@ namespace DayZ_Server_Tool
             comboBoxProfiles.Name = "comboBoxProfiles";
             comboBoxProfiles.Size = new Size(195, 23);
             comboBoxProfiles.TabIndex = 9;
-            comboBoxProfiles.SelectedIndexChanged += comboBoxProfiles_SelectedIndexChanged_1;
             // 
             // buttonStop
             // 
@@ -2578,28 +2441,6 @@ namespace DayZ_Server_Tool
             tabControl1.TabIndex = 1;
             tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
-            // label70
-            // 
-            label70.AutoSize = true;
-            label70.BackColor = Color.Black;
-            label70.ForeColor = Color.Red;
-            label70.Location = new Point(176, 8);
-            label70.Name = "label70";
-            label70.Size = new Size(278, 15);
-            label70.TabIndex = 3;
-            label70.Text = "NOT WORKING YET ONLY FOR PREVIEW PURPOSES";
-            // 
-            // label71
-            // 
-            label71.AutoSize = true;
-            label71.BackColor = Color.Black;
-            label71.ForeColor = Color.Red;
-            label71.Location = new Point(176, 402);
-            label71.Name = "label71";
-            label71.Size = new Size(278, 15);
-            label71.TabIndex = 4;
-            label71.Text = "NOT WORKING YET ONLY FOR PREVIEW PURPOSES";
-            // 
             // Form1
             // 
             AutoScaleMode = AutoScaleMode.None;
@@ -2608,7 +2449,6 @@ namespace DayZ_Server_Tool
             Controls.Add(tabControl1);
             Controls.Add(menuStrip1);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "Form1";
             SizeGripStyle = SizeGripStyle.Hide;
@@ -2616,8 +2456,6 @@ namespace DayZ_Server_Tool
             Text = "DaBoiJason's DayZ Server Tool";
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
-            tabPage12.ResumeLayout(false);
-            tabPage12.PerformLayout();
             tabPage11.ResumeLayout(false);
             tabControl3.ResumeLayout(false);
             tabPage13.ResumeLayout(false);
@@ -2625,8 +2463,6 @@ namespace DayZ_Server_Tool
             ((System.ComponentModel.ISupportInitialize)RconPortNumeric).EndInit();
             tabPage14.ResumeLayout(false);
             tabPage14.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)MaxPingNumericUpDown).EndInit();
-            ((System.ComponentModel.ISupportInitialize)AdminVolume).EndInit();
             tabPage15.ResumeLayout(false);
             tabPage15.PerformLayout();
             onlinePlayerContextMenu.ResumeLayout(false);
@@ -2665,19 +2501,13 @@ namespace DayZ_Server_Tool
         private ToolStripMenuItem fileToolStripMenuItem;
         private ToolStripMenuItem aboutToolStripMenuItem;
         private ToolStripMenuItem discordServerToolStripMenuItem;
-        private Button LoadProfile;
         private ToolStripMenuItem refreshProfilesToolStripMenuItem;
         private ToolStripMenuItem checkForUpdatesToolStripMenuItem;
         private ToolStripMenuItem VersionNumber;
-        private Label webhookColor;
         private ToolTip toolTip;
         private ToolStripMenuItem UpdateChecker;
-        private TextBox ConsoleOutputTextBox;
-        private Button button4;
         private System.Windows.Forms.Timer timerUpdateUsage;
         private TabPage tabPage12;
-        private Label label62;
-        private Label label56;
         private TabPage tabPage11;
         private TabControl tabControl3;
         private TabPage tabPage13;
@@ -2685,7 +2515,6 @@ namespace DayZ_Server_Tool
         private Button RandomGeneratePassowrd;
         private Button ShowRconPass;
         private Label label61;
-        private Label label60;
         private ComboBox RestrictRcoComboBox;
         private TextBox RconPasswordTextBox;
         private Label label59;
@@ -2696,7 +2525,7 @@ namespace DayZ_Server_Tool
         private TabPage tabPage14;
         private TextBox RConsoleOutput;
         private Button AdminSoundTest;
-        private TrackBar AdminVolume;
+        private VolumeSlider AdminVolume;
         private Button ConsoleSendButton;
         private TextBox RconCommandLineTextBox;
         private Button RconDisconnectButton;
@@ -2781,7 +2610,6 @@ namespace DayZ_Server_Tool
         private TabPage tabPage6;
         private Label label15;
         private Label timeremaininglabel;
-        private ProgressBar RestartProgressBar;
         private NumericUpDown numericUpDownSeconds;
         private Label label6;
         private NumericUpDown numericUpDownMinutes;
@@ -2887,14 +2715,5 @@ namespace DayZ_Server_Tool
         private Button UnlockServerButton;
         private Button LockServerButton;
         private Button ServerShutdownViaRcon;
-        private Label label67;
-        private NumericUpDown MaxPingNumericUpDown;
-        private Button SetMaxPingButton;
-        private Label label68;
-        private ColumnHeader PlayerIDHeader;
-        private ColumnHeader PlayerPingHeader;
-        private Label label69;
-        private Label label71;
-        private Label label70;
     }
 }
