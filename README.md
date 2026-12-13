@@ -4,9 +4,9 @@ A Windows app for running a DayZ server: start, stop and restart it, manage mods
 
 **[Download the latest release](https://github.com/DaBoiJason/DayZServerTool/releases/latest)** · [Discord](https://discord.gg/JYdvWZgaEb)
 
-**New to this? [Jump to the beginner's guide](#beginners-guide)** or just watch: each screen highlights what to click and why.
+**New to this?** The tour below starts with an overview of the whole app. Watch it, then follow the [beginner's guide](#beginners-guide). Every tab is covered, and each numbered, coloured box matches a note under the picture.
 
-![Ten-step beginner's guide to the DayZ Server Tool](Assets/DayZServerTool-guide.gif)
+![Guided tour of every tab in the DayZ Server Tool, an overview followed by twelve annotated steps](Assets/DayZServerTool-guide.gif)
 
 ## Features
 
@@ -18,6 +18,8 @@ A Windows app for running a DayZ server: start, stop and restart it, manage mods
 
 ### Mods
 - Tick the mods you want, for players or server-only.
+- **Set the load order:** drag mods up and down, or use Top, Up, Down and Bottom. The server loads them from the top.
+- Mods are locked while the server is running.
 - Copy their keys and folders into the server folder, with progress bars.
 
 ### Restarts
@@ -61,17 +63,41 @@ A Windows app for running a DayZ server: start, stop and restart it, manage mods
 
 ## Beginner's guide
 
-You need a DayZ Server installed (Steam → Library → Tools → **DayZ Server**). Then:
+You need a DayZ Server installed (Steam → Library → Tools → **DayZ Server**). The step numbers match the ones in the tour above.
 
-1. **Main tab.** Browse to `DayZServer_x64.exe`. Leave the port at `2302`, the config file as `serverDZ.cfg` and CPU cores at `4` if unsure. Type a name for the profile folder, for example `Profiles`.
-2. **Mods tab** (skip for a vanilla server). Choose your `!Workshop` folder, tick the mods, press **Use ticked mods**, then **Copy keys** and **Copy mods to server**.
-3. **Console → Rcon Settings.** Tick **Use RCON**, choose a port such as `2306` and press **Generate a strong password**. No config file yet? That is normal: Start makes it.
-4. **Restart tab** (optional). Pick a countdown or fixed times, and check the warning messages players will see.
-5. **Discord Webhook tab** (optional). Paste your channel's webhook address. In Discord: channel settings → Integrations → Webhooks.
-6. **Server tab.** Type a profile name, press **Save**, then **Start server**.
-7. **Console tab.** Once the server is up, press **Connect**.
-8. **Console → Players.** Right-click a player to kick, ban or message them.
-9. **Configs tab.** Change the server's name, password, player limit and more.
+### Your first start in 5 moves
+
+1. **Main:** find `DayZServer_x64.exe`.
+2. **Mods:** tick your mods and put them in order (skip for vanilla).
+3. **Console → Rcon Settings:** turn on RCON and set a password.
+4. **Server:** type a profile name and press **Save**.
+5. **Server:** press **Start server**.
+
+### Finding your way around
+
+| Menu | What it does |
+|---|---|
+| **Profiles** | Refreshes the profile list after you add or copy a profile file |
+| **About** | Version, update check, GitHub page and Discord |
+| **Help** | A video tutorial is on the way |
+| **View** | Zoom for 2K and 4K screens |
+| **Theme** | Light or dark |
+
+### Tab by tab
+
+| Step | Where | What to do |
+|---|---|---|
+| 2 | **Main** | Browse to `DayZServer_x64.exe`. If unsure, keep port `2302`, config file `serverDZ.cfg` and `4` CPU cores. Type a name for the profile folder, for example `Profiles`. |
+| 3 | **Mods** | Choose your `!Workshop` folder and tick the mods. In **Load order**, the top loads first, so drag frameworks such as `@CF` up. Then **Copy keys** and **Copy mods to server**. |
+| 4 | **Parameters** | Optional. Extra launch options such as `-limitFPS=60`. |
+| 5 | **Logs** | Choose what the server writes down. Keeping the admin log on is a good idea. |
+| 6 | **Console → Rcon Settings** | Tick **Use RCON**, choose a port such as `2306` and press **Generate a strong password**. No config file yet? That is normal: Start makes it. |
+| 7 | **Restart** | Optional. Pick a countdown, fixed times or both, and check the warnings players will see. |
+| 8 | **Discord Webhook** | Optional. Paste your channel's webhook address (channel settings → Integrations → Webhooks). |
+| 9 | **Server** | Type a profile name, press **Save**, then **Start server**. |
+| 10 | **Console** | Once the server is up, press **Connect**. |
+| 11 | **Console → Players** | Right-click a player to kick, ban or message them. |
+| 12 | **Configs** | Change the server's name, password, player limit and more, then save and restart the server. |
 
 **Common questions**
 

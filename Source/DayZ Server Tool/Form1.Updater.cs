@@ -7,7 +7,7 @@ namespace DayZ_Server_Tool
     // Checking GitHub for a newer version and updating
     public partial class Form1
     {
-        private const string CurrentVersion = "4.1.0";
+        private const string CurrentVersion = "4.1.1";
         private const string LatestReleaseApi = "https://api.github.com/repos/DaBoiJason/DayZServerTool/releases/latest";
         private const string LatestReleasePage = "https://github.com/DaBoiJason/DayZServerTool/releases/latest";
         private const string RepoZipUrl = "https://github.com/DaBoiJason/DayZServerTool/archive/refs/heads/main.zip";

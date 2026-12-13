@@ -1,4 +1,4 @@
-namespace DayZ_Server_Tool
+﻿namespace DayZ_Server_Tool
 {
     // Mods tab: choosing mods and copying them and their keys into the server folder
     public partial class Form1
@@ -25,6 +25,7 @@ namespace DayZ_Server_Tool
                 ModsCheckedListBox.Items.Add(folderName);
                 if (folderName.StartsWith("@")) ServerModsCheckedListBox.Items.Add(folderName);
             }
+            ShowAllMods(); // tick the ones already on the start lists
         }
 
         private static List<string> SplitMods(string text) =>
@@ -33,15 +34,6 @@ namespace DayZ_Server_Tool
         private static IEnumerable<string> CheckedMods(CheckedListBox list) =>
             list.CheckedItems.Cast<object>().Select(item => item.ToString()!);
 
-        private static void CheckModsInList(CheckedListBox list, string modsText)
-        {
-            List<string> selected = SplitMods(modsText);
-            for (int i = 0; i < list.Items.Count; i++)
-            {
-                if (selected.Contains(list.Items[i].ToString()!)) list.SetItemChecked(i, true);
-            }
-        }
-
         private void UpdateButtonsState()
         {
             bool hasItems = ModsCheckedListBox.Items.Count > 0;
@@ -49,16 +41,6 @@ namespace DayZ_Server_Tool
             Mods.Enabled = hasItems;
             ServerKeys.Enabled = hasItems;
             ServerMods.Enabled = hasItems;
-        }
-
-        private void buttonUpdateMods_Click(object sender, EventArgs e)
-        {
-            textBoxMods.Text = string.Join(";", CheckedMods(ModsCheckedListBox));
-        }
-
-        private void buttonUpdateServerMods_Click(object sender, EventArgs e)
-        {
-            textBoxServerMods.Text = string.Join(";", CheckedMods(ServerModsCheckedListBox));
         }
 
         private void Keys_Click(object sender, EventArgs e) => CopyKeys(ModsCheckedListBox, textBoxMods.Text, progressBar);

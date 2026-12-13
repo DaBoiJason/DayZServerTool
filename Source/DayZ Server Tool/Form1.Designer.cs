@@ -1986,7 +1986,6 @@ namespace DayZ_Server_Tool
             buttonUpdateServerMods.TabIndex = 5;
             buttonUpdateServerMods.Text = "Select Server Mods";
             buttonUpdateServerMods.UseVisualStyleBackColor = true;
-            buttonUpdateServerMods.Click += buttonUpdateServerMods_Click;
             // 
             // buttonUpdateMods
             // 
@@ -1996,7 +1995,6 @@ namespace DayZ_Server_Tool
             buttonUpdateMods.TabIndex = 5;
             buttonUpdateMods.Text = "Select Mods";
             buttonUpdateMods.UseVisualStyleBackColor = true;
-            buttonUpdateMods.Click += buttonUpdateMods_Click;
             // 
             // ServerModsCheckedListBox
             // 

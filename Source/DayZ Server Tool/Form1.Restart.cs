@@ -60,6 +60,7 @@ namespace DayZ_Server_Tool
             loadFileToolStripMenu.Enabled = !locked;
             newProfileButton.Enabled = !locked;
             settingsLockedLabel.Visible = locked;
+            LockMods(locked);
             ToggleWarningFields(); // one by one, so that "Open messages.xml" stays usable
         }
 

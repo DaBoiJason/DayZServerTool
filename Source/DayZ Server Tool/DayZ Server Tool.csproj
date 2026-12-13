@@ -48,6 +48,9 @@
   <ItemGroup>
     <EmbeddedResource Remove="Form1.*.resx" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Form1.Updater.resx" />
+  </ItemGroup>
 
   <Target Name="IgnoreStrayFormResources" BeforeTargets="PrepareResourceNames">
     <ItemGroup>

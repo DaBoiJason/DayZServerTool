@@ -1,4 +1,4 @@
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace DayZ_Server_Tool
@@ -72,9 +72,6 @@ namespace DayZ_Server_Tool
                 CheckValue("ScheduledRestartsEnabled", scheduleCheckBox),
                 CheckValue("BEPathEnabled", BePathCheckbox),
                 TextValue("BEPath", textboxBePath),
-                // The ticks, also those not yet taken over into the start list. Loaded once the lists are filled.
-                new("TickedMods", () => TickedOrNull(ModsCheckedListBox), _ => { }, () => { }),
-                new("TickedServerMods", () => TickedOrNull(ServerModsCheckedListBox), _ => { }, () => { }),
                 TextValue("WebhookURL", webhookTextBox),
                 CheckValue("WebhookCheckbox", EnableWebhookCheckbox),
                 CheckValue("StartWebhook", StartWebhookCheckbox),
@@ -163,13 +160,14 @@ namespace DayZ_Server_Tool
             }
         }
 
-        // Null while there is no list to tick in
-        private static string[]? TickedOrNull(CheckedListBox list) =>
-            list.Items.Count > 0 ? CheckedMods(list).ToArray() : null;
+        private static void AddTicked(TextBox startList, JToken? ticked)
+        {
+            if (ticked is not JArray mods) return;
 
-        // Older profiles have no saved ticks: there the start list decides
-        private static void TickMods(CheckedListBox list, JToken? ticked, string startList) =>
-            CheckModsInList(list, ticked is JArray mods ? string.Join(";", mods) : startList);
+            startList.Text = string.Join(";", SplitMods(startList.Text)
+                .Concat(mods.Select(mod => mod.ToString()))
+                .Distinct(StringComparer.OrdinalIgnoreCase));
+        }
 
         private void saveFileToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -231,9 +229,10 @@ namespace DayZ_Server_Tool
                 return;
             }
 
+            // Profiles saved by an earlier version can have ticks that never reached the start list
+            AddTicked(textBoxMods, profile?["TickedMods"]);
+            AddTicked(textBoxServerMods, profile?["TickedServerMods"]);
             if (modDir.Text.Length > 0) ListModFolders(modDir.Text);
-            TickMods(ModsCheckedListBox, profile?["TickedMods"], textBoxMods.Text);
-            TickMods(ServerModsCheckedListBox, profile?["TickedServerMods"], textBoxServerMods.Text);
             RconPasswordTextBox_TextChanged(this, EventArgs.Empty);
             UpdateButtonsState();
             ToggleTimerFields();

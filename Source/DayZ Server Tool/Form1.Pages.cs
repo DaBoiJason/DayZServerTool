@@ -1,4 +1,4 @@
-namespace DayZ_Server_Tool
+﻿namespace DayZ_Server_Tool
 {
     // How the pages look. The controls come from the designer; here they are grouped into cards and labelled.
     // Positions are design units: FluidLayout zooms them and stretches what is listed in DescribeLayout.
@@ -189,34 +189,70 @@ namespace DayZ_Server_Tool
             Place(folder, modDir, 16, 46, 952, stretch: new Stretch(GrowWidth: 1));
             Action(folder, buttonBrowseMods, "Browse mods...", ButtonKind.Primary, 976, 44, 122, 29, stretch: new Stretch(MoveX: 1));
             Hint(folder, "Choose the !Workshop folder in steamapps\\common\\DayZ\\!Workshop", 16, 78);
+            modsLockedLabel.Text = "The server is running: stop it to change mods.";
+            modsLockedLabel.AutoSize = true;
+            modsLockedLabel.Font = Theme.Strong;
+            modsLockedLabel.ForeColor = Theme.Warning;
+            modsLockedLabel.Location = new Point(560, 76);
+            modsLockedLabel.Visible = false;
+            folder.Controls.Add(modsLockedLabel);
 
             BuildModColumn("Mods  (players need these too)", 16, new Stretch(GrowWidth: 0.5f, GrowHeight: 1),
-                ModsCheckedListBox, buttonUpdateMods, textBoxMods, ModKeys, Mods, progressBar, progressBar1);
+                ModsCheckedListBox, textBoxMods, ModKeys, Mods, progressBar, progressBar1);
             BuildModColumn("Server-only mods", 580, new Stretch(MoveX: 0.5f, GrowWidth: 0.5f, GrowHeight: 1),
-                ServerModsCheckedListBox, buttonUpdateServerMods, textBoxServerMods, ServerKeys, ServerMods, progressBar2, progressBar3);
+                ServerModsCheckedListBox, textBoxServerMods, ServerKeys, ServerMods, progressBar2, progressBar3);
         }
 
-        private void BuildModColumn(string title, int x, Stretch stretch, CheckedListBox list, Button use,
+        private void BuildModColumn(string title, int x, Stretch stretch, CheckedListBox list,
             TextBox chosen, Button keys, Button copy, ProgressBar keysProgress, ProgressBar copyProgress)
         {
             Card card = NewCard(tabPage3, title, x, 132, 552, 540, stretch);
+            var half = new Stretch(GrowWidth: 0.5f, GrowHeight: 1);
+            var order = new ListBox();
 
+            Caption(card, "Installed: tick to use", 16, 40);
             list.CheckOnClick = true;
             list.IntegralHeight = false;
-            Place(card, list, 16, 46, 518, 306, new Stretch(GrowWidth: 1, GrowHeight: 1));
+            list.HorizontalScrollbar = true;
+            Place(card, list, 16, 62, 255, 286, half);
+
+            Caption(card, "Load order: first at the top", 279, 40, stretch: new Stretch(MoveX: 0.5f));
+            order.IntegralHeight = false;
+            order.HorizontalScrollbar = true;
+            Place(card, order, 279, 62, 255, 286, new Stretch(MoveX: 0.5f, GrowWidth: 0.5f, GrowHeight: 1));
+
+            var column = new ModColumn(list, chosen, order);
+            var moves = new (string Text, string Help, Func<int, int> To)[]
+            {
+                ("Top", "Load this mod first", i => 0),
+                ("▲ Up", "Load it earlier (Alt + Up)", i => i - 1),
+                ("▼ Down", "Load it later (Alt + Down)", i => i + 1),
+                ("Bottom", "Load this mod last", i => int.MaxValue),
+            };
+            for (int i = 0; i < moves.Length; i++)
+            {
+                var (text, help, to) = moves[i];
+                var button = new Button();
+                int[] left = { 279, 331, 393, 471 }, width = { 50, 60, 76, 63 };
+                Action(card, button, text, ButtonKind.Secondary, left[i], 356, width[i], 29,
+                    stretch: new Stretch(MoveX: 0.5f, MoveY: 1), help: help);
+                button.Click += (s, e) => MoveMod(column, order.SelectedIndex, to(order.SelectedIndex));
+            }
+            Hint(card, "Drag mods in the right list to reorder.", 16, 362, new Stretch(MoveY: 1));
 
             var below = new Stretch(MoveY: 1);
-            Action(card, use, "1.  Use ticked mods", ButtonKind.Primary, 16, 362, 170, stretch: below,
-                help: "Puts the ticked mods into the start list below");
-            Place(card, chosen, 16, 402, 518, stretch: new Stretch(MoveY: 1, GrowWidth: 1));
-            chosen.PlaceholderText = "Mods the server starts with, separated by ;";
-            Action(card, keys, "2.  Copy keys", ButtonKind.Secondary, 16, 440, 170, stretch: below,
+            Caption(card, "The server starts with (filled in for you):", 16, 394, stretch: below);
+            Place(card, chosen, 16, 416, 518, stretch: new Stretch(MoveY: 1, GrowWidth: 1));
+            chosen.PlaceholderText = "Tick mods above, or type names separated by ;";
+            Action(card, keys, "Copy keys", ButtonKind.Secondary, 16, 452, 170, stretch: below,
                 help: "Copies the mods' .bikey files into the server's keys folder");
-            Action(card, copy, "3.  Copy mods to server", ButtonKind.Secondary, 196, 440, 200, stretch: below,
+            Action(card, copy, "Copy mods to server", ButtonKind.Secondary, 196, 452, 200, stretch: below,
                 help: "Copies the mod folders into the server folder");
-            Place(card, keysProgress, 16, 480, 170, 14, below);
-            Place(card, copyProgress, 196, 480, 200, 14, below);
-            Hint(card, "Tick the mods, then follow the steps 1 to 3.", 16, 506, below);
+            Place(card, keysProgress, 16, 492, 170, 14, below);
+            Place(card, copyProgress, 196, 492, 200, 14, below);
+            Hint(card, "After ticking: copy the keys and mods once, then press Save.", 16, 512, below);
+
+            InitializeModColumn(column);
         }
 
         private void BuildLogsPage()
