@@ -307,21 +307,21 @@ namespace DayZ_Server_Tool
             // discordServerToolStripMenuItem
             // 
             discordServerToolStripMenuItem.Name = "discordServerToolStripMenuItem";
-            discordServerToolStripMenuItem.Size = new Size(176, 22);
+            discordServerToolStripMenuItem.Size = new Size(180, 22);
             discordServerToolStripMenuItem.Text = "Discord Server";
             discordServerToolStripMenuItem.Click += discordServerToolStripMenuItem_Click;
             // 
             // checkForUpdatesToolStripMenuItem
             // 
             checkForUpdatesToolStripMenuItem.Name = "checkForUpdatesToolStripMenuItem";
-            checkForUpdatesToolStripMenuItem.Size = new Size(176, 22);
+            checkForUpdatesToolStripMenuItem.Size = new Size(180, 22);
             checkForUpdatesToolStripMenuItem.Text = "Check Github Repo";
             checkForUpdatesToolStripMenuItem.Click += checkForUpdatesToolStripMenuItem_Click;
             // 
             // UpdateChecker
             // 
             UpdateChecker.Name = "UpdateChecker";
-            UpdateChecker.Size = new Size(176, 22);
+            UpdateChecker.Size = new Size(180, 22);
             UpdateChecker.Text = "Check For Updates";
             UpdateChecker.Click += UpdateChecker_Click;
             // 
@@ -329,8 +329,8 @@ namespace DayZ_Server_Tool
             // 
             VersionNumber.Enabled = false;
             VersionNumber.Name = "VersionNumber";
-            VersionNumber.Size = new Size(176, 22);
-            VersionNumber.Text = "Version 3.0.0";
+            VersionNumber.Size = new Size(180, 22);
+            VersionNumber.Text = "Version 4.1.2";
             // 
             // helpToolStripMenuItem
             // 

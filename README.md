@@ -2,7 +2,7 @@
 
 A Windows app for running a DayZ server: start, stop and restart it, manage mods, warn players before restarts, control it over RCON and edit its config, all from one window.
 
-**[Download the latest release](https://github.com/DaBoiJason/DayZServerTool/releases/latest)** · [Discord](https://discord.gg/JYdvWZgaEb)
+**[Download the latest release](https://github.com/DaBoiJason/DayZServerTool/releases/latest)** · [Discord](https://discord.gg/FbAB8s9gFw)
 
 **New to this?** The tour below starts with an overview of the whole app. Watch it, then follow the [beginner's guide](#beginners-guide). Every tab is covered, and each numbered, coloured box matches a note under the picture.
 
@@ -132,4 +132,4 @@ Apache-2.0. See [LICENSE](LICENSE).
 
 ## Contact
 
-[Discord](https://discord.gg/JYdvWZgaEb) or [Steam](https://steamcommunity.com/id/DaBoiJason/).
+[Discord](https://discord.gg/FbAB8s9gFw) or [Steam](https://steamcommunity.com/id/DaBoiJason/).

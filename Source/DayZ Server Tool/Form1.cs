@@ -49,7 +49,7 @@ namespace DayZ_Server_Tool
             toolTip.SetToolTip(AntiDupeCheckbox, "Kicks everyone, then locks the server, 2 minutes before a restart made by this tool.");
         }
 
-        private void discordServerToolStripMenuItem_Click(object sender, EventArgs e) => OpenLink("https://discord.gg/JYdvWZgaEb");
+        private void discordServerToolStripMenuItem_Click(object sender, EventArgs e) => OpenLink("https://discord.gg/FbAB8s9gFw");
 
         private void checkForUpdatesToolStripMenuItem_Click(object sender, EventArgs e) => OpenLink("https://github.com/DaBoiJason/DayZServerTool");
 
