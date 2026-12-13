@@ -6,7 +6,7 @@ A Windows app for running a DayZ server: start, stop and restart it, manage mods
 
 **New to this?** The tour below starts with an overview of the whole app. Watch it, then follow the [beginner's guide](#beginners-guide). Every tab is covered, and each numbered, coloured box matches a note under the picture.
 
-![Guided tour of every tab in the DayZ Server Tool, an overview followed by twelve annotated steps](Assets/DayZServerTool-guide.gif)
+![Guided tour of every tab in the DayZ Server Tool, an overview followed by twelve annotated steps](Assets/DayZServerTool-guidev4.1.1.gif)
 
 ## Features
 
